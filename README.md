@@ -2,7 +2,7 @@
 
 Skill untuk Muse AI: pengguna cukup mengirim tautan YouTube, skill ini
 mengunduh video, membuat transkrip dengan penanda waktu per kata, memilih
-momen yang berpotensi viral, lalu memotongnya menjadi klip vertikal 9:16
+momen yang berpotensi viral lengkap dengan skor potensi viral (%), lalu memotongnya menjadi klip vertikal 9:16
 dengan teks transkrip terbakar di video (gaya caption klip viral) dan
 menyiapkan caption posting.
 
@@ -14,13 +14,16 @@ untuk membantu para clipper dan kreator.
 1. Pengguna mengirim tautan YouTube ke Muse.
 2. `scripts/transcribe.py` mengunduh video (maks 720p), mengekstrak audio,
    dan mentranskripnya dengan faster-whisper (timestamp per kata).
-3. Muse membaca transkrip dan memilih 3–5 momen berpotensi viral:
-   hook kuat, emosi, kutipan yang bisa berdiri sendiri, cerita mini utuh.
+3. Muse membaca transkrip, mengumpulkan 6–10 kandidat momen, dan menilai
+   tiap kandidat dengan rubrik skor viral 7 komponen (hook 25, emosi 20,
+   mandiri 15, cerita 15, shareable 10, durasi 10, kejelasan 5) lewat
+   `scripts/viral_score.py`. Tiga sampai lima skor tertinggi yang dipotong.
 4. `scripts/make_clip.py` memotong tiap momen menjadi klip vertikal
    1080x1920 (latar blur), membakar caption 3 kata per tampil plus judul
    hook 3 detik pertama.
-5. Klip dikirim ke pengguna dengan judul, alasan pemilihan, dan caption
-   posting siap salin.
+5. Klip dikirim ke pengguna terurut dari skor viral tertinggi, dengan judul,
+   skor %, alasan skor, dan caption posting siap salin. Skor adalah estimasi
+   untuk urutan posting, bukan jaminan viral, dan tidak dibakar ke video.
 
 ## Instalasi
 
