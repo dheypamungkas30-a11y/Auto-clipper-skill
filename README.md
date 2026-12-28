@@ -50,4 +50,4 @@ Lalu simpan folder skill ini sebagai custom skill Muse Anda
 
 MIT — bebas dipakai, diubah, dan dibagikan.
 
-Setiap klip hasil skill ini otomatis memuat teks kredit kecil di bagian bawah video: "skill github by: abdmurad".
+Setiap klip hasil skill ini otomatis memuat teks kredit kecil di bagian bawah video: "skill github by: dhey pamungkas".
